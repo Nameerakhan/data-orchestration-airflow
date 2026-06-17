@@ -2,11 +2,26 @@
 
 Learning Apache Airflow fundamentals using the Astro CLI. This project covers building DAGs, passing data between tasks with XComs, and writing pipelines with the modern TaskFlow API. The DAGs here are educational examples built while learning Airflow.
 
+All DAGs running successfully in the Airflow UI:
+
+![Airflow DAGs overview](images/Dags_overview.png)
+
 ## DAGs in this project
 
-- **`mlpipelines.py`** — A basic DAG with linear task dependencies, modeling an ML pipeline skeleton: `preprocess → train → evaluate`. Built with the classic `PythonOperator`.
-- **`math_operations.py`** — Demonstrates passing data between tasks using **XComs**. A number flows through a chain of tasks (add → multiply → subtract → square), each reading the previous task's result.
-- **`task_flowAPI.py`** — The same math pipeline rewritten with the **TaskFlow API** (`@task` decorator), where dependencies are inferred from function calls instead of manual XComs and `>>` operators.
+### `mlpipelines.py`
+A basic DAG with linear task dependencies, modeling an ML pipeline skeleton: `preprocess → train → evaluate`. Built with the classic `PythonOperator`.
+
+![ml_pipeline graph view](images/mlpipeline.png)
+
+### `math_operations.py`
+Demonstrates passing data between tasks using **XComs**. A number flows through a chain of tasks (start → add → multiply → subtract → square), each reading the previous task's result via XCom.
+
+![math_sequence_dag graph view](images/math_sequence.png)
+
+### `task_flowAPI.py`
+The same math pipeline rewritten with the **TaskFlow API** (`@task` decorator), where dependencies are inferred from function calls instead of manual XComs and `>>` operators.
+
+![math_sequence_dag_with_taskflow graph view](images/taskflow2.png)
 
 ## Tech Stack
 
